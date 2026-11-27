@@ -1,0 +1,23 @@
+{
+  "name": "samuel-website",
+  "version": "1.0.0",
+  "description": "personal website",
+  "homepage": "https://github.com/sammysmart766/Samuel-Website#readme",
+  "bugs": {
+    "url": "https://github.com/sammysmart766/Samuel-Website/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sammysmart766/Samuel-Website.git"
+  },
+  "license": "ISC",
+  "author": "Samuel Dammy",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
