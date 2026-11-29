@@ -185,9 +185,17 @@
       <div id="new-random-quote" onclick="getNewRandomQuote()"> new quote</div>
     </div>
     </div>
+     <div class="main-section" id="stock-analysis-dashboard">
+    <div id="stock-analysis-dashboard-title"> STOCK ANALYSIS DASHBOARD</div>
+      <div> <div id="stock-analysis-dashboard-subtitle">Put in a stock symbol you'd like to analyze</div></div>
+      <input id="stock-analysis-dashboard-input">
+      <button class="stock-analysis-dashboard-button" onclick="analyzeStock()">Analyze</button> 
+      <div id="stock-analysis-dashboard-data"></div>
+    </div>
     <script src="https://unpkg.com/roll-a-die@2.0.1/dist/roll-a-die.js"></script>
     <script src="./crapsGame/crapsGame.js"></script>
     <script src="./randomQuotesGenerator/randomQuotesGenerator.js"></script>
+    <script src="./stockAnalysisDashboard/stockAnalysisDashboard.js"></script>
     <script>
       function MakeDreamComeTrue() {
         document.body.style.background = "url('https://media.tenor.com/K64KnzHbJaMAAAAM/anime-explosion.gif')";

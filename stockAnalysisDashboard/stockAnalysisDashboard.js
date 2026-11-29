@@ -1,0 +1,17 @@
+const stockAnalysisDashboardInput = 'stock-analysis-dashboard-input'
+async function analyzeStock() {
+    const stockSymbolToAnalyze = document.getElementById(stockAnalysisDashboardInput).value
+    if (stockSymbolToAnalyze.length == 0) {
+        alert('You must put in a ticker symbol before running analysis')
+        return
+    }
+    const url = 'http://127.0.0.1:5000/analyze-stock/' + stockSymbolToAnalyze
+    const response = await fetch(url)
+    if (!response.ok){
+        alert("There was a problem fetching the analysis for your stock.");
+        return
+    }
+    const Data = await response.json()
+    const analyzedWork = document.getElementById("stock-analysis-dashboard-data");
+    analyzedWork.textContent = JSON.stringify(Data, null, 2);
+}
