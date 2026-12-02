@@ -1,0 +1,30 @@
+:root {
+  --titleSectionPrimaryColor: rgb(255, 255, 255);
+  --titleSectionSecondaryColor: rgb(163, 160, 205);
+  --titlesectiontertiaryColor: rgb(240, 111, 80);
+}
+#title {
+  color: var(--titleSectionPrimaryColor);
+  padding-top: 200px;
+  text-align: center;
+  background-image: url("../Images/plufow-le-studio-lRcPeX_5zUQ-unsplash.jpg");
+  background-position: center top;
+}
+.title-section-header {
+  margin-bottom: -5px;
+}
+.title-section-subtitle {
+  margin-bottom: 40px;
+}
+.title-section-button {
+  color: var(--titleSectionPrimaryColor);
+  border: solid var(--titleSectionPrimaryColor) 1px;
+  border-radius: 5px;
+  padding: 15px 20px;
+  background-color: transparent;
+}
+.title-section-button:hover {
+  background-color: var(--titleSectionPrimaryColor);
+  color: var(--titleSectionSecondaryColor);
+  cursor: pointer;
+}
