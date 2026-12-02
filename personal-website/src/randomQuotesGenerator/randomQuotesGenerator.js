@@ -17,13 +17,14 @@ function getRandomColorCombo() {
 }
 
 async function getNewRandomQuote() {
-  const response = await fetch("https://www.drivebird.com/api/quotes/random")
+  const response = await fetch("https://dummyjson.com/quotes/random")
   if (!response.ok){
     alert("There was a problem fetching the quote.");
+    return
   }
   const Data = await response.json()
-  const quoteText = Data.data[0].quote;
-  const quoteAuthor = Data.data[0].author;
+  const quoteText = Data.quote;
+  const quoteAuthor = Data.author;
   document.getElementById("random-quote-text").textContent = quoteText;
   document.getElementById("random-quote-author").textContent = quoteAuthor;
 
