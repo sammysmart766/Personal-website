@@ -1,13 +1,35 @@
 import { useState } from "react";
+import { ClipLoader } from "react-spinners";
 import { analyzeStock } from "./stockAnalysisDashboard";
 
 function StockAnalysisDashboard() {
   const [ticker, setTicker] = useState("");
   const [stockData, setStockData] = useState();
+  const [gotData, setGotData] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   async function runStockAnalysis() {
-    const gotStockData = await analyzeStock(ticker);
-    setStockData(gotStockData);
+    setLoading(true);
+    try {
+      const gotStockData = await analyzeStock(ticker);
+      if (gotStockData) {
+        setStockData(gotStockData);
+        setGotData(true);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (gotData) {
+    return (
+      <div>
+        <div onClick={() => setGotData(false)}>BACK</div>
+        <div id="stock-analysis-dashboard-data">
+          {stockData && JSON.stringify(stockData, null, 2)}
+        </div>
+      </div>
+    );
   }
 
   //   const [count, setCount] = useState(0);
@@ -19,20 +41,24 @@ function StockAnalysisDashboard() {
         <div id="stock-analysis-dashboard-subtitle">
           Put in a stock symbol you'd like to analyze (e.g. MSFT)
         </div>
-        <input
-          id="stock-analysis-dashboard-input"
-          value={ticker}
-          onChange={(e) => setTicker(e.target.value)}
-        />
-        <button
-          className="stock-analysis-dashboard-button"
-          onClick={() => runStockAnalysis()}
-        >
-          Analyze
-        </button>
-        <div id="stock-analysis-dashboard-data">
-          {stockData && JSON.stringify(stockData, null, 2)}
-        </div>
+
+        {loading ? (
+          <ClipLoader color="#333333" size={40} />
+        ) : (
+          <>
+            <input
+              id="stock-analysis-dashboard-input"
+              value={ticker}
+              onChange={(e) => setTicker(e.target.value)}
+            />
+            <button
+              className="stock-analysis-dashboard-button"
+              onClick={() => runStockAnalysis()}
+            >
+              Analyze
+            </button>
+          </>
+        )}
       </div>
       {/* <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
