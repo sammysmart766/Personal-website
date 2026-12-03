@@ -1,6 +1,5 @@
 const stockAnalysisDashboardInput = 'stock-analysis-dashboard-input'
-async function analyzeStock() {
-    const stockSymbolToAnalyze = document.getElementById(stockAnalysisDashboardInput).value
+export async function analyzeStock(stockSymbolToAnalyze) {
     if (stockSymbolToAnalyze.length == 0) {
         alert('You must put in a ticker symbol before running analysis')
         return
@@ -12,6 +11,5 @@ async function analyzeStock() {
         return
     }
     const Data = await response.json()
-    const analyzedWork = document.getElementById("stock-analysis-dashboard-data");
-    analyzedWork.textContent = JSON.stringify(Data, null, 2);
+    return Data
 }

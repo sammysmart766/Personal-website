@@ -1,11 +1,16 @@
-// import { useState } from "react";
+import { useState } from "react";
+import { analyzeStock } from "./stockAnalysisDashboard";
 
 function StockAnalysisDashboard() {
+  const [ticker, setTicker] = useState("");
+  const [stockData, setStockData] = useState();
+
   async function runStockAnalysis() {
-    alert("Function called!");
+    const gotStockData = await analyzeStock(ticker);
+    setStockData(gotStockData);
   }
 
-//   const [count, setCount] = useState(0);
+  //   const [count, setCount] = useState(0);
 
   return (
     <>
@@ -14,14 +19,20 @@ function StockAnalysisDashboard() {
         <div id="stock-analysis-dashboard-subtitle">
           Put in a stock symbol you'd like to analyze (e.g. MSFT)
         </div>
-        <input id="stock-analysis-dashboard-input" />
+        <input
+          id="stock-analysis-dashboard-input"
+          value={ticker}
+          onChange={(e) => setTicker(e.target.value)}
+        />
         <button
           className="stock-analysis-dashboard-button"
           onClick={() => runStockAnalysis()}
         >
           Analyze
         </button>
-        <div id="stock-analysis-dashboard-data"></div>
+        <div id="stock-analysis-dashboard-data">
+          {stockData && JSON.stringify(stockData, null, 2)}
+        </div>
       </div>
       {/* <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
