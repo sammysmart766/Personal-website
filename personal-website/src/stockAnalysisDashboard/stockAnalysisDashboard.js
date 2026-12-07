@@ -19,7 +19,7 @@ export async function analyzeStock(stockSymbolToAnalyze) {
 
 export const VerticalAlignContainer = styled.div`
     width : 100%;
-    height : 100%;
+    height : 100vh;
     display : table;
 `
 export const VerticalALignContent = styled.div`

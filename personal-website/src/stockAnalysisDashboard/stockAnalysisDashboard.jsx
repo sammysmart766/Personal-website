@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ClipLoader } from "react-spinners";
 import { analyzeStock, VerticalAlignContainer, VerticalALignContent} from "./stockAnalysisDashboard";
 import "./stockAnalysisDashboard.css";
+import DashboardGrid from "./DashboardGrid";
 
 function StockAnalysisDashboard() {
   const [ticker, setTicker] = useState("");
@@ -24,12 +25,18 @@ function StockAnalysisDashboard() {
 
   if (gotData) {
     return (
-      <div>
-        <div onClick={() => setGotData(false)}>BACK</div>
-        <div id="stock-analysis-dashboard-data">
-          {stockData && JSON.stringify(stockData, null, 2)}
-        </div>
-      </div>
+      <VerticalAlignContainer>
+        <VerticalALignContent>
+          <div>
+            <div onClick={() => setGotData(false)}>BACK</div>
+            <div id="stock-analysis-dashboard-data">
+              <DashboardGrid stockData={stockData}>
+              </DashboardGrid>
+              {/* {stockData && JSON.stringify(stockData, null, 2)} */}
+            </div>
+          </div>
+        </VerticalALignContent>
+      </VerticalAlignContainer>
     );
   }
 
