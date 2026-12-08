@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ClipLoader } from "react-spinners";
-import { analyzeStock, VerticalAlignContainer, VerticalALignContent} from "./stockAnalysisDashboard";
+import { analyzeStock, VerticalAlignContainer, VerticalALignContent, DashboardGridContainer} from "./stockAnalysisDashboard";
 import "./stockAnalysisDashboard.css";
 import DashboardGrid from "./DashboardGrid";
 
@@ -27,14 +27,15 @@ function StockAnalysisDashboard() {
     return (
       <VerticalAlignContainer>
         <VerticalALignContent>
-          <div>
-            <div onClick={() => setGotData(false)}>BACK</div>
-            <div id="stock-analysis-dashboard-data">
-              <DashboardGrid stockData={stockData}>
-              </DashboardGrid>
-              {/* {stockData && JSON.stringify(stockData, null, 2)} */}
+          <DashboardGridContainer>
+            <div>
+              <div onClick={() => setGotData(false)}>BACK</div>
+              <div id="stock-analysis-dashboard-data">
+                <DashboardGrid stockData={stockData}></DashboardGrid>
+                {/* {stockData && JSON.stringify(stockData, null, 2)} */}
+              </div>
             </div>
-          </div>
+          </DashboardGridContainer>
         </VerticalALignContent>
       </VerticalAlignContainer>
     );
