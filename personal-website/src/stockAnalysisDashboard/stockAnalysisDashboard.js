@@ -17,6 +17,10 @@ export async function analyzeStock(stockSymbolToAnalyze) {
     return Data
 }
 
+export const PrimaryColor = styled.div`
+    color: rgb(134, 200, 251)
+`
+
 export const VerticalAlignContainer = styled.div`
     width : 100%;
     height : 100vh;

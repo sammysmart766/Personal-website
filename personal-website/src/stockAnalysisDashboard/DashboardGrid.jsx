@@ -2,6 +2,7 @@ import { GridStack } from "gridstack";
 import "gridstack/dist/gridstack.min.css";
 import { useEffect, useRef } from "react";
 import { DashboardGridContent } from "./stockAnalysisDashboard";
+import NumberStat from "./NumberStat";
 
 
 function DashboardGrid({stockData}) {
@@ -20,26 +21,30 @@ function DashboardGrid({stockData}) {
         {/* First Row */}
         <div className="grid-stack-item" gs-w="3">
           <DashboardGridContent className="grid-stack-item-content">
-            <div>{stockData.basicInfo.marketCap}</div>
-            <div>MARKET CAP</div>
+            <NumberStat
+             value = {stockData.basicInfo.marketCap}
+            label = 'MARKET CAP' center></NumberStat>
           </DashboardGridContent>
         </div>
         <div className="grid-stack-item" gs-w="3">
           <DashboardGridContent className="grid-stack-item-content">
-            <div>{stockData.basicInfo.fullTimeEmployees}</div>
-            <div>EMPLOYEES</div>
+            <NumberStat
+             value = {stockData.basicInfo.fullTimeEmployees}
+            label = 'EMPLOYEES' center></NumberStat>
           </DashboardGridContent>
         </div>
         <div className="grid-stack-item" gs-w="3">
           <DashboardGridContent className="grid-stack-item-content">
-            <div>{stockData.basicInfo.totalRevenue}</div>
-            <div>TOTAL REVENUE</div>
+            <NumberStat
+             value = {stockData.basicInfo.totalRevenue}
+            label = 'TOTAL REVENUE'center></NumberStat>
           </DashboardGridContent>
         </div>
         <div className="grid-stack-item" gs-w="3">
           <DashboardGridContent className="grid-stack-item-content">
-            <div>{stockData.basicInfo.trailingEps}</div>
-            <div>EARNINGS PER SHARE</div>
+            <NumberStat
+             value = {stockData.basicInfo.trailingEps}
+            label = 'EARNINGS PER SHARE'center></NumberStat>
           </DashboardGridContent>
         </div>
       </div>
