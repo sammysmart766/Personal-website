@@ -17,9 +17,7 @@ export async function analyzeStock(stockSymbolToAnalyze) {
     return Data
 }
 
-export const PrimaryColor = styled.div`
-    color: rgb(134, 200, 251)
-`
+export const PrimaryColor = 'rgb(134, 200, 251)';
 
 export const VerticalAlignContainer = styled.div`
     width : 100%;
@@ -38,6 +36,6 @@ export const DashboardGridContainer = styled.div`
 `
 export const DashboardGridContent = styled.div`
     background-color: white;
-    border-radius: 50px
-    padding: 15px
+    border-radius: 50px;
+    padding: 15px;
 `

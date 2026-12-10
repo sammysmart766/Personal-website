@@ -4,7 +4,7 @@ import { PrimaryColor } from "./stockAnalysisDashboard";
 
 
 const NumberDisplay = styled.div`
-    color: blue;
+    color: ${PrimaryColor};
     font-size: 20px;
 `
 
@@ -33,7 +33,7 @@ function NumberStat({value, label, center}) {
         textAlign: center ? "center" : "left" ,
         }}>
       <VerticalALignContent>
-          <NumberDisplay><PrimaryColor>{formatNumber(value)}</PrimaryColor></NumberDisplay>
+          <NumberDisplay>{formatNumber(value)}</NumberDisplay>
           <LabelDisplay>{label}</LabelDisplay>
       </VerticalALignContent>
     </VerticalAlignContainer>

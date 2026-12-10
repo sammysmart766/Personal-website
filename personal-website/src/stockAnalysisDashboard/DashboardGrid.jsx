@@ -3,6 +3,7 @@ import "gridstack/dist/gridstack.min.css";
 import { useEffect, useRef } from "react";
 import { DashboardGridContent } from "./stockAnalysisDashboard";
 import NumberStat from "./NumberStat";
+import LineChartContent from "./lineChartContent";
 
 
 function DashboardGrid({stockData}) {
@@ -16,7 +17,6 @@ function DashboardGrid({stockData}) {
 
   return (
     <div>
-      DASHBOARD GRID COMPONENT
       <div className="grid-stack">
         {/* First Row */}
         <div className="grid-stack-item" gs-w="3">
@@ -45,6 +45,13 @@ function DashboardGrid({stockData}) {
             <NumberStat
              value = {stockData.basicInfo.trailingEps}
             label = 'EARNINGS PER SHARE'center></NumberStat>
+          </DashboardGridContent>
+        </div>
+        {/* second Row */}
+                <div className="grid-stack-item" gs-w="10" gs-h='3'>
+          <DashboardGridContent className="grid-stack-item-content">
+            <LineChartContent PriceHistory={stockData.priceHistory}>
+            </LineChartContent>
           </DashboardGridContent>
         </div>
       </div>
